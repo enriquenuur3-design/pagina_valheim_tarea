@@ -1,0 +1,144 @@
+/* Estilo de la mini wiki */
+:root { --fondo:#17181b; --fondo-barra:#0d0e10; --fondo-panel:#222428; --fondo-tarjeta:#2b2d31; --borde:#414349; --texto:#f1f1f1; --texto-suave:#b9bbc1; --acento:#f06427; --acento-claro:#ff8b4d; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { min-height:100vh; background:var(--fondo); color:var(--texto); font-family:Arial,Helvetica,sans-serif; line-height:1.65; animation:pagina-entrada 240ms ease both; }
+a { color:var(--acento-claro); }
+.salta-contenido { position:absolute; left:-10000px; top:0; z-index:200; }
+.salta-contenido:focus { left:1rem; top:1rem; padding:.7rem; background:var(--fondo-barra); }
+.encabezado-wiki { position:relative; z-index:20; overflow:visible; background:linear-gradient(115deg,#111417,#293239 55%,#111417); border-bottom:1px solid #35383d; }
+.contenedor-nav { max-width:1120px; min-height:116px; margin:0 auto; padding:1rem 1.4rem .7rem; display:grid; grid-template-columns:auto 1fr; grid-template-areas:"logo identidad" "nav nav"; align-items:center; column-gap:1.2rem; overflow:visible; }
+.marca { grid-area:logo; display:flex; align-items:center; text-decoration:none; }
+.marca img { display:block; width:auto; max-width:190px; height:70px; object-fit:contain; }
+.identidad-wiki { grid-area:identidad; align-self:center; }
+.identidad-wiki h2 { color:#fff; font-size:2rem; line-height:1.2; }
+.identidad-wiki p { margin-top:.2rem; color:#d0d0d0; font-size:.86rem; }
+nav { grid-area:nav; position:relative; z-index:30; margin:.9rem -1.4rem -.7rem; border-top:1px solid #45484d; overflow:visible; }
+nav > ul.menu-principal { max-width:1120px; min-height:44px; margin:0 auto; padding:0 1.1rem; display:flex; flex-direction:row; flex-wrap:wrap; align-items:stretch; gap:.2rem; list-style:none; }
+.menu-principal > li { position:relative; }
+.menu-principal > li > a { min-height:44px; display:flex; align-items:center; gap:.4rem; padding:0 .9rem; border-bottom:3px solid transparent; color:#ededed; font-size:.77rem; font-weight:700; letter-spacing:.04em; text-decoration:none; text-transform:uppercase; transition:background .18s,color .18s,border-color .18s; }
+.menu-principal > li > a:hover,.menu-principal > li > a.activo { color:#fff; background:#ffffff0d; border-bottom-color:var(--acento); }
+.flecha { color:#ddd; font-size:.95em; }
+nav ul.submenu,nav ul.submenu-nivel2 { z-index:60; min-width:220px; margin:0; padding:.4rem; display:flex; flex-direction:column; align-items:stretch; gap:.12rem; list-style:none; background:linear-gradient(145deg,#36383c,#292b2f); border:1px solid #4a4d52; border-top:2px solid var(--acento); border-radius:0 0 7px 7px; box-shadow:0 12px 28px #0009; }
+nav ul.submenu { position:absolute; top:calc(100% - 1px); left:0; opacity:0; visibility:hidden; transform:translateY(0); transition:opacity .16s ease,visibility .16s; }
+.menu-biomas:hover > .submenu,.menu-biomas:focus-within > .submenu { opacity:1; visibility:visible; transform:translateY(0); }
+.grupo-menu { position:relative; }
+nav ul.submenu-nivel2 { position:absolute; top:0; left:calc(100% - 1px); opacity:0; visibility:hidden; transform:translateX(0); transition:opacity .16s ease,visibility .16s; }
+.grupo-menu:hover > .submenu-nivel2,.grupo-menu:focus-within > .submenu-nivel2 { opacity:1; visibility:visible; transform:translateX(0); }
+nav ul.submenu a { width:100%; min-height:40px; display:flex; align-items:center; justify-content:space-between; gap:.8rem; padding:.5rem .75rem; border:0; border-radius:4px; color:#f1f1f1; font-size:.94rem; font-weight:400; letter-spacing:0; text-align:left; text-decoration:none; text-transform:none; white-space:nowrap; transition:background .14s,color .14s,padding .14s; }
+nav ul.submenu a:hover,nav ul.submenu a:focus-visible { padding-left:1rem; color:#ff7540; background:#ffffff12; }
+nav ul.submenu .todos-biomas { margin-bottom:.2rem; color:#ff7540; font-weight:700; border-bottom:1px solid #ffffff20; }
+main { width:min(1060px,calc(100% - 2rem)); min-height:62vh; margin:1.6rem auto 2rem; padding:2rem 2.25rem; background:var(--fondo-panel); border:1px solid #303237; }
+.hero { margin-bottom:2rem; padding:0 0 1.4rem; background:transparent; border:0; border-bottom:1px solid var(--borde); border-radius:0; }
+.hero h1 { margin-bottom:.65rem; color:#fff; font-family:"Norse",Georgia,serif; font-size:clamp(2.2rem,4vw,3rem); line-height:1.2; }
+.hero p { max-width:78ch; color:var(--texto-suave); }
+.titulo-seccion { margin:1.8rem 0 1rem; padding:0 0 .5rem; border-bottom:1px solid var(--borde); color:#fff; font-family:"Norse",Georgia,serif; font-size:1.7rem; line-height:1.35; }
+.grid-tarjetas { display:grid; grid-template-columns:repeat(auto-fit,minmax(225px,1fr)); gap:.8rem; margin-bottom:2rem; }
+.tarjeta { min-width:0; padding:1.15rem; display:flex; flex-direction:column; justify-content:space-between; background:var(--fondo-tarjeta); border:1px solid var(--borde); border-left:3px solid #55575d; border-radius:2px; transition:border-color .16s,background .16s; }
+.tarjeta:hover { border-left-color:var(--acento); background:#303237; }
+.tarjeta h3 { margin-bottom:.45rem; color:var(--acento-claro); font-family:"Norse",Georgia,serif; font-size:1.35rem; }
+.tarjeta p { margin-bottom:.65rem; color:var(--texto-suave); font-size:.93rem; }
+.tarjeta strong,.lista-tips strong { color:#fff; }
+.boton { align-self:flex-start; display:inline-block; padding:.4rem .85rem; border:1px solid var(--acento); border-radius:2px; color:var(--acento-claro); font-size:.86rem; font-weight:700; text-decoration:none; }
+.boton:hover { background:var(--acento); color:#111; }
+.lista-tips { margin:1rem 0 2rem; padding:1rem 1.5rem 1rem 2.4rem; background:var(--fondo-tarjeta); border:1px solid var(--borde); }
+.lista-tips li { margin:.45rem 0; color:var(--texto-suave); }
+.bioma-opcion { min-height:3rem; display:flex; align-items:center; justify-content:space-between; gap:.6rem; color:var(--acento-claro); font-family:"Norse",Georgia,serif; font-size:1.35rem; font-weight:700; text-decoration:none; }
+.bioma-opcion span { color:var(--texto-suave); transition:transform .18s,color .18s; }
+.tarjeta:hover .bioma-opcion span { color:var(--acento-claro); transform:translateX(4px); }
+footer { margin-top:2.5rem; padding:1.4rem 1rem; border-top:1px solid #35373c; background:#101114; color:#aaaeb4; font-size:.85rem; text-align:center; }
+footer p+p { margin-top:.35rem; }
+footer a { color:var(--acento-claro); }
+@font-face { font-family:"Norse"; src:url("Fuentes/Norse.otf") format("opentype"); font-style:normal; font-weight:400; font-display:swap; }
+@font-face { font-family:"Norse"; src:url("Fuentes/Norsebold.otf") format("opentype"); font-style:normal; font-weight:700; font-display:swap; }
+@view-transition { navigation:auto; }
+::view-transition-old(root) { animation:140ms ease both pagina-salida; }
+::view-transition-new(root) { animation:240ms ease both pagina-entrada; }
+@keyframes pagina-salida { from { opacity:1; transform:translateY(0); } to { opacity:1; transform:translateY(-3px); } }
+@keyframes pagina-entrada { from { opacity:1; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
+@media(max-width:820px) { main{width:min(100% - 2rem,720px);padding:1.5rem} .contenedor-nav{padding-inline:1rem} nav{margin-inline:-1rem} }
+@media(max-width:680px) { nav > ul.menu-principal{align-items:stretch;flex-direction:column;padding:.35rem 1rem} .menu-principal > li > a{width:100%} nav ul.submenu,nav ul.submenu-nivel2{position:static;min-width:0;width:100%;margin:0;opacity:1;visibility:visible;transform:none;border:0;border-left:2px solid var(--acento);border-radius:0;box-shadow:none;background:#ffffff08} nav ul.submenu{padding-left:1rem} nav ul.submenu-nivel2{padding-left:1.1rem;background:transparent} }
+@media(max-width:560px) { .contenedor-nav{grid-template-columns:auto 1fr;column-gap:.7rem} .marca img{max-width:112px;height:52px} .identidad-wiki h2{font-size:1.45rem} .identidad-wiki p{font-size:.73rem} nav a{padding-inline:.58rem;font-size:.68rem} main{width:calc(100% - 1rem);margin-top:.6rem;padding:1.1rem} .grid-tarjetas{grid-template-columns:1fr} .titulo-seccion{font-size:1.5rem} }
+@media(prefers-reduced-motion:reduce) { html{scroll-behavior:auto} body{animation:none} ::view-transition-old(root),::view-transition-new(root){animation:none} }
+
+/* Imágenes e información visual incorporadas desde el proyecto ValWiki */
+.imagen-portada,.imagen-destacada { margin:1.2rem 0 1.8rem; overflow:hidden; background:#151619; border:1px solid var(--borde); }
+.imagen-portada img { display:block; width:100%; max-height:390px; object-fit:cover; }
+.imagen-destacada img { display:block; width:100%; max-height:460px; object-fit:cover; }
+.imagen-jefe { display:block; width:100%; height:170px; margin:0 0 .85rem; object-fit:cover; border:1px solid var(--borde); background:#151619; }
+.introduccion-mundo p { max-width:82ch; margin:.5rem 0; color:var(--texto-suave); }.miniatura-pagina { width:min(100%,560px); margin:1rem 0 1.6rem; overflow:hidden; background:#151619; border:1px solid var(--borde); }
+.miniatura-pagina img { display:block; width:100%; height:190px; object-fit:cover; }
+.imagen-destacada { width:min(100%,640px); }
+.imagen-destacada img { height:260px; }
+.imagen-portada img { max-height:250px; }/* Cabecera panorámica inspirada en la referencia */
+.encabezado-wiki {
+    min-height:350px;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    background-image:linear-gradient(to bottom,rgba(8,10,12,.18) 0%,rgba(8,10,12,.22) 62%,rgba(0,0,0,.78) 62%,rgba(0,0,0,.78) 100%),url("imagenes/baner.jpg");
+    background-position:center 44%;
+    background-size:cover;
+    background-repeat:no-repeat;
+}
+.contenedor-nav {
+    width:min(1240px,100%);
+    max-width:none;
+    min-height:112px;
+    padding:.6rem 1.5rem;
+    grid-template-columns:auto auto minmax(0,1fr);
+    grid-template-areas:"logo identidad nav";
+    column-gap:1rem;
+    background:linear-gradient(to bottom,transparent,rgba(0,0,0,.2));
+}
+.marca img { max-width:165px; height:72px; }
+.identidad-wiki h2 { font-family:"Norse",Georgia,serif; font-size:1.8rem; }
+.identidad-wiki p { font-size:.78rem; }
+nav { margin:0; border-top:0; align-self:center; }
+nav > ul.menu-principal { justify-content:center; padding:0; }
+.menu-principal > li > a { min-height:52px; font-family:"Norse",Georgia,serif; font-size:1.12rem; letter-spacing:0; text-transform:none; }
+@media(max-width:820px) {
+    .encabezado-wiki { min-height:330px; }
+    .contenedor-nav { grid-template-columns:auto 1fr; grid-template-areas:"logo identidad" "nav nav"; padding:.65rem 1rem; }
+    nav { margin:0; }
+}
+@media(max-width:560px) {
+    .encabezado-wiki { min-height:300px; }
+    .contenedor-nav { grid-template-columns:auto 1fr; grid-template-areas:"logo identidad" "nav nav"; }
+    .menu-principal > li > a { min-height:38px; }
+}
+/* Miniaturas panorámicas propias de cada página */
+body[data-pagina="bosque-negro"] .encabezado-wiki { background-image:linear-gradient(to bottom,rgba(8,10,12,.18) 0%,rgba(8,10,12,.22) 62%,rgba(0,0,0,.78) 62%,rgba(0,0,0,.78) 100%),url("imagenes/bioma2.jpg"); }
+body[data-pagina="criaturas"] .encabezado-wiki { background-image:linear-gradient(to bottom,rgba(8,10,12,.18) 0%,rgba(8,10,12,.22) 62%,rgba(0,0,0,.78) 62%,rgba(0,0,0,.78) 100%),url("imagenes/baner3.jpg"); }
+body[data-pagina="biomas"] .encabezado-wiki { background-image:linear-gradient(to bottom,rgba(8,10,12,.18) 0%,rgba(8,10,12,.22) 62%,rgba(0,0,0,.78) 62%,rgba(0,0,0,.78) 100%),url("imagenes/bioma1.webp"); }
+body[data-pagina="pantano"] .encabezado-wiki { background-image:linear-gradient(to bottom,rgba(8,10,12,.18) 0%,rgba(8,10,12,.22) 62%,rgba(0,0,0,.78) 62%,rgba(0,0,0,.78) 100%),url("imagenes/bioma3.webp"); }
+body[data-pagina="praderas"] .encabezado-wiki { background-image:linear-gradient(to bottom,rgba(8,10,12,.18) 0%,rgba(8,10,12,.22) 62%,rgba(0,0,0,.78) 62%,rgba(0,0,0,.78) 100%),url("imagenes/bioma1.webp"); }
+body[data-pagina="oceano"] .encabezado-wiki { background-image:linear-gradient(to bottom,rgba(8,10,12,.18) 0%,rgba(8,10,12,.22) 62%,rgba(0,0,0,.78) 62%,rgba(0,0,0,.78) 100%),url("imagenes/bioma6.webp"); }
+body[data-pagina="deep-north"] .encabezado-wiki { background-image:linear-gradient(to bottom,rgba(8,10,12,.18) 0%,rgba(8,10,12,.22) 62%,rgba(0,0,0,.78) 62%,rgba(0,0,0,.78) 100%),url("imagenes/smart.webp"); }
+body[data-pagina="ashlands"] .encabezado-wiki { background-image:linear-gradient(to bottom,rgba(8,10,12,.18) 0%,rgba(8,10,12,.22) 62%,rgba(0,0,0,.78) 62%,rgba(0,0,0,.78) 100%),url("imagenes/bioma8.webp"); }
+body[data-pagina="jefes"] .encabezado-wiki { background-image:linear-gradient(to bottom,rgba(8,10,12,.18) 0%,rgba(8,10,12,.22) 62%,rgba(0,0,0,.78) 62%,rgba(0,0,0,.78) 100%),url("imagenes/jefe7.webp"); }
+body[data-pagina="crafteo"] .encabezado-wiki { background-image:linear-gradient(to bottom,rgba(8,10,12,.18) 0%,rgba(8,10,12,.22) 62%,rgba(0,0,0,.78) 62%,rgba(0,0,0,.78) 100%),url("imagenes/baner2.png"); }
+body[data-pagina="llanuras"] .encabezado-wiki { background-image:linear-gradient(to bottom,rgba(8,10,12,.18) 0%,rgba(8,10,12,.22) 62%,rgba(0,0,0,.78) 62%,rgba(0,0,0,.78) 100%),url("imagenes/bioma5.webp"); }
+body[data-pagina="montanas"] .encabezado-wiki { background-image:linear-gradient(to bottom,rgba(8,10,12,.18) 0%,rgba(8,10,12,.22) 62%,rgba(0,0,0,.78) 62%,rgba(0,0,0,.78) 100%),url("imagenes/bioma4.jpg"); }
+body[data-pagina="index"] .encabezado-wiki { background-image:linear-gradient(to bottom,rgba(8,10,12,.18) 0%,rgba(8,10,12,.22) 62%,rgba(0,0,0,.78) 62%,rgba(0,0,0,.78) 100%),url("imagenes/baner.jpg"); }
+body[data-pagina="tierras-nubladas"] .encabezado-wiki { background-image:linear-gradient(to bottom,rgba(8,10,12,.18) 0%,rgba(8,10,12,.22) 62%,rgba(0,0,0,.78) 62%,rgba(0,0,0,.78) 100%),url("imagenes/bioma7.avif"); }
+
+/* Cabeceras individuales de jefes */
+body[data-pagina="eikthyr"] .encabezado-wiki { background-image:linear-gradient(to bottom,rgba(8,10,12,.18) 0%,rgba(8,10,12,.22) 62%,rgba(0,0,0,.78) 62%,rgba(0,0,0,.78) 100%),url("imagenes/jefe1.webp"); }
+body[data-pagina="anciano"] .encabezado-wiki { background-image:linear-gradient(to bottom,rgba(8,10,12,.18) 0%,rgba(8,10,12,.22) 62%,rgba(0,0,0,.78) 62%,rgba(0,0,0,.78) 100%),url("imagenes/jefe2.jpg"); }
+body[data-pagina="bonemass"] .encabezado-wiki { background-image:linear-gradient(to bottom,rgba(8,10,12,.18) 0%,rgba(8,10,12,.22) 62%,rgba(0,0,0,.78) 62%,rgba(0,0,0,.78) 100%),url("imagenes/jefe3.jpg"); }
+body[data-pagina="moder"] .encabezado-wiki { background-image:linear-gradient(to bottom,rgba(8,10,12,.18) 0%,rgba(8,10,12,.22) 62%,rgba(0,0,0,.78) 62%,rgba(0,0,0,.78) 100%),url("imagenes/jefe4.webp"); }
+body[data-pagina="yagluth"] .encabezado-wiki { background-image:linear-gradient(to bottom,rgba(8,10,12,.18) 0%,rgba(8,10,12,.22) 62%,rgba(0,0,0,.78) 62%,rgba(0,0,0,.78) 100%),url("imagenes/jefe5.webp"); }
+body[data-pagina="reina"] .encabezado-wiki { background-image:linear-gradient(to bottom,rgba(8,10,12,.18) 0%,rgba(8,10,12,.22) 62%,rgba(0,0,0,.78) 62%,rgba(0,0,0,.78) 100%),url("imagenes/jefe6.webp"); }
+body[data-pagina="fader"] .encabezado-wiki { background-image:linear-gradient(to bottom,rgba(8,10,12,.18) 0%,rgba(8,10,12,.22) 62%,rgba(0,0,0,.78) 62%,rgba(0,0,0,.78) 100%),url("imagenes/jefe7.webp"); }
+body[data-pagina="kall"] .encabezado-wiki { background-image:linear-gradient(to bottom,rgba(8,10,12,.18) 0%,rgba(8,10,12,.22) 62%,rgba(0,0,0,.78) 62%,rgba(0,0,0,.78) 100%),url("imagenes/smart.webp"); }
+body[data-pagina="brenna"] .encabezado-wiki { background-image:linear-gradient(to bottom,rgba(8,10,12,.18) 0%,rgba(8,10,12,.22) 62%,rgba(0,0,0,.78) 62%,rgba(0,0,0,.78) 100%),url("imagenes/bioma2.jpg"); }
+body[data-pagina="geirrhafa"] .encabezado-wiki { background-image:linear-gradient(to bottom,rgba(8,10,12,.18) 0%,rgba(8,10,12,.22) 62%,rgba(0,0,0,.78) 62%,rgba(0,0,0,.78) 100%),url("imagenes/bioma4.jpg"); }
+body[data-pagina="zil-thungr"] .encabezado-wiki { background-image:linear-gradient(to bottom,rgba(8,10,12,.18) 0%,rgba(8,10,12,.22) 62%,rgba(0,0,0,.78) 62%,rgba(0,0,0,.78) 100%),url("imagenes/bioma5.webp"); }
+body[data-pagina="lord-reto"] .encabezado-wiki { background-image:linear-gradient(to bottom,rgba(8,10,12,.18) 0%,rgba(8,10,12,.22) 62%,rgba(0,0,0,.78) 62%,rgba(0,0,0,.78) 100%),url("imagenes/bioma8.webp"); }
+.grupo-jefes { margin:1.2rem 0 2rem; padding:1.25rem; background:linear-gradient(135deg,#25272b,#202226); border:1px solid var(--borde); border-left:4px solid var(--acento); }
+.grupo-jefes .encabezado-grupo-jefes > span { color:var(--acento-claro); font-size:.7rem; font-weight:700; letter-spacing:.12em; }
+.grupo-jefes .titulo-seccion { margin:.15rem 0 .35rem; border:0; }
+.grupo-jefes .encabezado-grupo-jefes > p { margin-bottom:1rem; color:var(--texto-suave); }
+.grupo-minijefes { border-left-color:#9a8769; background:linear-gradient(135deg,#242424,#1f2022); }
+.grupo-minijefes .encabezado-grupo-jefes > span { color:#c4b28f; }
